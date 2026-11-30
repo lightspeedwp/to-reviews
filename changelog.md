@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Security
+- Raised the top-level `postcss-selector-parser` override from `^6.1.3` to `^6.1.5`, which resolves [GHSA-rj75-hqrm-r3gf](https://github.com/advisories/GHSA-rj75-hqrm-r3gf) (quadratic selector parsing). The 6.x copy used by cssnano's plugins and `@stylistic/stylelint-plugin` moves from 6.1.4 to 6.1.6. The nested overrides that keep stylelint and the postcss-modules packages on 7.x are unchanged.
+
 ### Added
 - CI workflow that builds the block assets and lints styles. The only checks were PHP syntax and CodeQL, so a broken webpack config or stylesheet could merge unnoticed. It uses GitHub's native `concurrency` with `cancel-in-progress`, keyed on `github.ref` so that fork pull requests sharing a branch name cannot cancel each other's checks.
 - PHPUnit regression tests for the Review schema (`composer test`).
