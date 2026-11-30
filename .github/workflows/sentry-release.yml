@@ -21,11 +21,11 @@ jobs:
   release:
     runs-on: ubuntu-latest
     env:
-      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_GITHUB_ACTIONS }}
+      SENTRY_AUTH_TOKEN: ${{ secrets.TO_EXTENSIONS_ACTIONS }}
     steps:
       - name: Skip when the Sentry token is not set
         if: env.SENTRY_AUTH_TOKEN == ''
-        run: echo "::notice::SENTRY_GITHUB_ACTIONS is not set; skipping the Sentry release."
+        run: echo "::notice::TO_EXTENSIONS_ACTIONS is not set; skipping the Sentry release."
 
       - uses: actions/checkout@v7
         if: env.SENTRY_AUTH_TOKEN != ''
